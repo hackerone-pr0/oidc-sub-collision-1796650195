@@ -1,0 +1,12 @@
+on: workflow_dispatch
+permissions: {id-token: write, contents: read}
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    environment: 'deploy:prod'
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const c = JSON.parse(Buffer.from((await core.getIDToken('sts.amazonaws.com')).split('.')[1], 'base64url'));
+            core.info('SUB=' + c.sub); core.info('ENV=' + c.environment);
